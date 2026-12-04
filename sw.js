@@ -1,0 +1,4 @@
+const NAME='hqs-5.1'; const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+self.addEventListener('install', e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(ASSETS.map(x=>new Request(x,{cache:'reload'}))))));
+self.addEventListener('activate', e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return; if(e.request.mode==='navigate'){e.respondWith(caches.open(NAME).then(c=>c.match('./index.html')).then(r=>r||fetch(e.request)));return;} e.respondWith(caches.open(NAME).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});

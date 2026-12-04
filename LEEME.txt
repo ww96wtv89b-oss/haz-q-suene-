@@ -1,0 +1,2 @@
+Haz que suene 5.1 — Publicación
+Sube index.html, manifest.webmanifest, sw.js y ambos iconos a la raíz del repositorio público haz-que-suene. Activa Pages desde main / (root). No subas tus copias de seguridad personales. Abre la URL HTTPS antes de activar modo avión. Guarda las copias del progreso por separado. La versión local HTML no ofrece service worker.
